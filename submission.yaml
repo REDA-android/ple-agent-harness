@@ -1,22 +1,5 @@
-# PLE Competition Submission Configuration
-# Set model_api to one of the official google-cloud/<id> models for Stage 2 evaluation.
 name: ple-agent-harness
-version: "0.1.0"
-license: Apache-2.0
-entrypoint: serve.py
-harness: harness.py
-
-# Target model for Stage 2 evaluation (configurable for Stage 1 cross-model ablation)
-model_api: google-cloud/gemini-2.5-pro
-
-# Execution budget
-max_steps: 60
-timeout_seconds: 21000  # 5h50m (within 6h uniform limit)
-max_cost_usd: 15.0
-
-# Harness features
-features:
-  discipline_routing: true
-  python_first_computation: true
-  context_compaction: true
-  deterministic_verification: true
+model_api: google-cloud/gemini-3.1-pro-preview
+install: |
+  pip install -e {src}
+serve: python3 {src}/serve.py
