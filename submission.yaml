@@ -1,5 +1,6 @@
 name: ple-agent-harness
 model_api: google-cloud/gemini-3.1-pro-preview
 install: |
-  pip install -e {src}
-serve: python3 {src}/serve.py
+  uv venv /opt/harness/venv
+  uv pip install --python /opt/harness/venv/bin/python -e {src}
+serve: /opt/harness/venv/bin/python {src}/serve.py
