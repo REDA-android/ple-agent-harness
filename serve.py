@@ -10,7 +10,7 @@ import taskbridge
 from harness.context import ContextManager
 from harness.router import route_task
 
-MODEL = os.environ.get("MODEL_NAME", "google-cloud/gemini-3.1-pro-preview")
+MODEL = os.environ.get("MODEL_NAME", "google-cloud/gemini-3.8-flash")
 MAX_OUTPUT_TOKENS = int(os.environ.get("MAX_OUTPUT_TOKENS", "32000"))
 
 SYSTEM_TEMPLATE = """You are a licensed {discipline} engineering agent working in a Linux container with no internet access.
