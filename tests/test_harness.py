@@ -44,3 +44,20 @@ def test_harness_dry_run(tmp_path: Path) -> None:
     res = agent.run_task("Calculate chilled water pump head in HVAC loop", tmp_path)
     assert res["discipline"] == "mechanical"
     assert res["verification"]["passed"] is True
+
+
+def test_plot_figures(tmp_path: Path) -> None:
+    from eval.plot_figures import generate_placeholder_figures
+
+    generate_placeholder_figures(tmp_path)
+    assert (tmp_path / "score_vs_cost.png").exists()
+    assert (tmp_path / "failure_breakdown.png").exists()
+
+
+def test_run_dev_suite_empty(tmp_path: Path) -> None:
+    from eval.run_dev import run_dev_suite
+
+    out = tmp_path / "results.json"
+    run_dev_suite(tmp_path / "nonexistent_tasks", out)
+    assert out.exists()
+    assert out.read_text().strip() == "[]"
